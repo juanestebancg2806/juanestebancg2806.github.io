@@ -4,55 +4,53 @@ const linkStyle = "underline text-ink-secondary text-[13.5px]";
 ---
 
 <header
-  class="bg-transparent flex flex-col md:flex-row items-center md:items-stretch justify-between border border-accent px-7 py-6"
+  class="bg-transparent flex flex-col md:flex-row items-center md:items-stretch justify-between border border-accent px-7 md:pr-20 py-6"
 >
   <div class="flex flex-col gap-3 max-w-72">
-    <div>
-      <h4 class={h4TitleStyle}>Name</h4>
-      <h1 class="text-4xl font-extrabold font-display">
-        Juan Esteban Cardona García
-      </h1>
-    </div>
-    <div>
-      <h4 class={h4TitleStyle}>Role</h4>
-      <h2>Senior Software Engineer</h2>
-    </div>
-    <div class="bg-accent-soft rounded-4xl py-1 px-2 font-mono flex w-fit">
-      <p class="text-accent-ink text-[11px] font-semibold">
-        4+ yrs · full-stack & applied AI
-      </p>
-    </div>
-    <div>
-      <h4 class={h4TitleStyle}>REV</h4>
-      <h4>2026.08 - Cali, CO</h4>
-    </div>
+    <dl>
+      <dt class={h4TitleStyle}>Name</dt>
+      <dd>
+        <h1 class="text-4xl font-extrabold font-display">
+          Juan Esteban Cardona García
+        </h1>
+      </dd>
+    </dl>
+
+    <dl>
+      <dt class={h4TitleStyle}>Role</dt>
+      <dd class="font-semibold">Senior Software Engineer</dd>
+    </dl>
+
+    <p class="bg-accent-soft rounded-full py-1 px-2 font-mono w-fit text-accent-ink text-[11px] font-semibold">
+      4+ yrs · full-stack & applied AI
+    </p>
+
+    <dl>
+      <dt class={h4TitleStyle}>Rev</dt>
+      <dd>2026.08 — Cali, CO</dd>
+    </dl>
   </div>
 
-  <div class="flex flex-col md:flex-row gap-5 md:mr-20 mt-10 md:mt-0">
-    <div class="h-px bg-line self-stretch md:hidden flex" aria-hidden="true">
-    </div>
-    <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true">
-    </div>
+  <div class="flex flex-col md:flex-row gap-5 mt-10 md:mt-0">
+    <div class="h-px bg-line self-stretch md:hidden flex" aria-hidden="true"></div>
+    <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true"></div>
+
     <div class="flex flex-col gap-1">
-      <h4 class={h4TitleStyle}>Contact</h4>
-      <a href="tel:+573108425208" class={linkStyle}>+57 310 842 5208</a>
-      <a href="mailto:juanestebancg2806@gmail.com" class={linkStyle}
-        >juanestebancg2806@gmail.com</a
-      >
-      <a
-        href="https://github.com/juanestebancg2806"
-        class={linkStyle}
-        target="_blank"
-        rel="noopener noreferrer">github.com/juanestebancg2806</a
-      >
-      <a
-        href="https://www.linkedin.com/in/juanestebancg/"
-        class={linkStyle}
-        target="_blank"
-        rel="noopener noreferrer">linkedin.com/in/juanestebancg</a
-      >
+      <h2 class={h4TitleStyle}>Contact</h2>
+      <ul class="flex flex-col gap-1">
+        <li><a href="tel:+573108425208" class={linkStyle}>+57 310 842 5208</a></li>
+        <li><a href="mailto:juanestebancg2806@gmail.com" class={linkStyle}>juanestebancg2806@gmail.com</a></li>
+        <li>
+          <a href="https://github.com/juanestebancg2806" class={linkStyle} target="_blank" rel="noopener noreferrer">
+            github.com/juanestebancg2806
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/juanestebancg/" class={linkStyle} target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/juanestebancg
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
 </header>
-
-<style></style>

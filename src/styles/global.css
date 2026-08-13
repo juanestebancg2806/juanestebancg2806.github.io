@@ -42,3 +42,10 @@
     --color-rose-text: #A22359;
     --color-rose-border: #F0AFC7;
 }
+
+@layer base {
+    body {
+      font-family: var(--font-body);
+      color: var(--color-ink);
+    }
+}
