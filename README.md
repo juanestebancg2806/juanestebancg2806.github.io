@@ -1,46 +1,66 @@
-# Astro Starter Kit: Basics
+# Juan Esteban Cardona García — Personal CV
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal curriculum vitae site for **Juan Esteban Cardona García**, Senior Software Engineer. Built as a static Astro site with a title-block / sheet aesthetic, deployed to GitHub Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack
 
-## 🚀 Project Structure
+- [Astro](https://astro.build) 7
+- [Tailwind CSS](https://tailwindcss.com) 4
+- TypeScript
+- GitHub Actions → GitHub Pages
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+├── content/          # CV copy and structured data
+│   ├── site.ts       # Name, role, contacts, meta
+│   ├── profile.ts
+│   ├── experience.ts
+│   └── nav.ts        # Sheet index + implemented sheet meta
+├── types/            # Shared CV types
+├── components/
+│   ├── ui/           # Reusable primitives (Chip, SheetCard, …)
+│   ├── layout/       # Presentation card, navbar
+│   └── sheets/       # Profile, experience sections
+├── layouts/
+├── pages/
+└── styles/
+public/               # Favicons and static assets
+design/               # HTML mockup reference
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+**Content vs UI:** edit words and job history in `src/content/`. Components stay presentational.
 
-## 🧞 Commands
+## Getting started
 
-All commands are run from the root of the project, from a terminal:
+Requires **Node.js ≥ 22.12**.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```sh
+npm install
+npm run dev
+```
 
-## 👀 Want to learn more?
+Dev server: [http://localhost:4321](http://localhost:4321)
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command           | Action                                      |
+| ----------------- | ------------------------------------------- |
+| `npm run dev`     | Start local development server              |
+| `npm run build`   | Build production site to `./dist/`          |
+| `npm run preview` | Preview the production build locally        |
+| `npm run astro …` | Run Astro CLI commands                      |
+
+## Deploy
+
+Pushes to `master` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and publish to GitHub Pages via the official Astro action.
+
+## Design notes
+
+- Visual reference: `design/cv-mockup.html`
+- Sheets fade in on scroll (`IntersectionObserver`); respects `prefers-reduced-motion`
+- Presentation card border paints clockwise on load
+- Path alias: `@/*` → `./src/*` (see `tsconfig.json`)
+
+## License
+
+Private personal portfolio unless otherwise noted.
