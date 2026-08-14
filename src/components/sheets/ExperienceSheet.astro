@@ -1,0 +1,40 @@
+---
+import SheetCard from "../ui/SheetCard.astro";
+import ExperienceItem from "./ExperienceItem.astro";
+import { experience } from "../../content/experience";
+import { sheets } from "../../content/nav";
+import { clsx } from "clsx";
+
+const sheet = sheets.experience;
+---
+
+<section id={sheet.id} class="sheet">
+  <SheetCard
+    title={sheet.title}
+    sheetTitle={sheet.sheetTitle}
+    color={sheet.color}
+  >
+    <div class="relative flex gap-4">
+      <div class="w-px shrink-0 self-stretch bg-line" aria-hidden="true"></div>
+      <div class="flex min-w-0 flex-1 flex-col gap-8">
+        {
+          experience.map((item, i) => (
+            <article class="relative">
+              <div
+                class={clsx(
+                  // Pull back by the row gap and center on the 1px line.
+                  "absolute -left-4 size-3 -translate-x-1/2 rounded-full border border-solid",
+                  i === 0
+                    ? "border-accent bg-accent"
+                    : "border-line-strong bg-ground",
+                )}
+                aria-hidden="true"
+              />
+              <ExperienceItem {...item} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </SheetCard>
+</section>

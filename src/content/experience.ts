@@ -1,9 +1,6 @@
----
-import SheetCard from "./SheetCard.astro";
-import ExperienceItem from "./ExperienceItem.astro";
-import { clsx } from "clsx";
+import type { Experience } from "../types/cv";
 
-const experience = [
+export const experience: Experience[] = [
   {
     date: "11/2025 — Present",
     role: "Senior Software Engineer",
@@ -51,14 +48,7 @@ const experience = [
       "Built backend with Python (FastAPI) and Java (Spring Boot, Spring Cloud) microservices; integrated AWS Cognito for auth and SES for transactional email.",
       "Delivered a Twilio SMS backend with Celery, Redis, PostgreSQL, FastAPI; provisioned infrastructure with Terraform and automated CI/CD.",
     ],
-    stack: [
-      "Astro",
-      "React Native",
-      "FastAPI",
-      "Spring Boot",
-      "Terraform",
-      "AWS",
-    ],
+    stack: ["Astro", "React Native", "FastAPI", "Spring Boot", "Terraform", "AWS"],
   },
   {
     date: "02/2023 — 09/2024",
@@ -96,35 +86,3 @@ const experience = [
     stack: ["TypeScript", "React.js", "Angular", "Java 8", "Spring Boot"],
   },
 ];
----
-
-<section id="experience">
-  <SheetCard
-    title="Experience log"
-    sheetTitle="Sheet 02"
-    color="var(--color-blue-text)"
-  >
-    <div class="relative flex gap-4">
-      <div class="w-px shrink-0 self-stretch bg-line" aria-hidden="true"></div>
-      <div class="flex min-w-0 flex-1 flex-col gap-8">
-        {
-          experience.map((item, i) => (
-            <article class="relative">
-              <div
-                class={clsx(
-                  // Pull back by the row gap and center on the 1px line.
-                  "absolute -left-4 size-3 -translate-x-1/2 rounded-full border border-solid",
-                  i === 0
-                    ? "border-accent bg-accent"
-                    : "border-line-strong bg-ground",
-                )}
-                aria-hidden="true"
-              />
-              <ExperienceItem {...item} />
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </SheetCard>
-</section>

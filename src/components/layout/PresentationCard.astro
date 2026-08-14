@@ -1,25 +1,9 @@
 ---
+import { contacts, site } from "../../content/site";
+
 const h4TitleStyle = "text-structural text-[11px] uppercase font-mono";
 const linkStyle =
   "underline text-ink-secondary text-[13.5px] hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
-
-const contacts = [
-  { href: "tel:+573108425208", label: "+57 310 842 5208" },
-  {
-    href: "mailto:juanestebancg2806@gmail.com",
-    label: "juanestebancg2806@gmail.com",
-  },
-  {
-    href: "https://github.com/juanestebancg2806",
-    label: "github.com/juanestebancg2806",
-    external: true,
-  },
-  {
-    href: "https://www.linkedin.com/in/juanestebancg/",
-    label: "linkedin.com/in/juanestebancg",
-    external: true,
-  },
-];
 ---
 
 <header
@@ -39,25 +23,25 @@ const contacts = [
         <h1
           class="text-3xl sm:text-4xl font-extrabold font-display wrap-anywhere"
         >
-          Juan Esteban Cardona García
+          {site.name}
         </h1>
       </dd>
     </dl>
 
     <dl>
       <dt class={h4TitleStyle}>Role</dt>
-      <dd class="font-semibold">Senior Software Engineer</dd>
+      <dd class="font-semibold">{site.role}</dd>
     </dl>
 
     <p
       class="bg-accent-soft rounded-full py-1 px-2 font-mono w-fit max-w-full text-accent-ink text-[11px] font-semibold whitespace-normal break-words"
     >
-      4+ yrs · full-stack & applied AI
+      {site.badge}
     </p>
 
     <dl>
       <dt class={h4TitleStyle}>Rev</dt>
-      <dd class="font-mono text-[13px] text-ink-muted">2026.08 — Cali, CO</dd>
+      <dd class="font-mono text-[13px] text-ink-muted">{site.rev}</dd>
     </dl>
   </div>
 

@@ -1,0 +1,17 @@
+---
+import SheetCard from "../ui/SheetCard.astro";
+import { profile } from "../../content/profile";
+import { sheets } from "../../content/nav";
+
+const sheet = sheets.profile;
+---
+
+<section id={sheet.id} class="sheet">
+  <SheetCard
+    title={sheet.title}
+    sheetTitle={sheet.sheetTitle}
+    color={sheet.color}
+  >
+    <p class="text-ink-secondary text-base">{profile.summary}</p>
+  </SheetCard>
+</section>

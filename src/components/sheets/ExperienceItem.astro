@@ -1,13 +1,8 @@
 ---
-import Chip from "./Chip.astro";
+import Chip from "../ui/Chip.astro";
+import type { Experience } from "../../types/cv";
 
-interface Props {
-  date: string;
-  role: string;
-  company: string;
-  responsibilities: string[];
-  stack: string[];
-}
+type Props = Experience;
 
 const { date, role, company, responsibilities, stack } = Astro.props;
 ---
