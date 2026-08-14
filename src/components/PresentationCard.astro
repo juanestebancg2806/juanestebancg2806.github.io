@@ -1,16 +1,38 @@
 ---
 const h4TitleStyle = "text-structural text-[11px] uppercase font-mono";
-const linkStyle = "underline text-ink-secondary text-[13.5px]";
+const linkStyle = "underline text-ink-secondary text-[13.5px] hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
+
+const contacts = [
+  { href: "tel:+573108425208", label: "+57 310 842 5208" },
+  {
+    href: "mailto:juanestebancg2806@gmail.com",
+    label: "juanestebancg2806@gmail.com",
+  },
+  {
+    href: "https://github.com/juanestebancg2806",
+    label: "github.com/juanestebancg2806",
+    external: true,
+  },
+  {
+    href: "https://www.linkedin.com/in/juanestebancg/",
+    label: "linkedin.com/in/juanestebancg",
+    external: true,
+  },
+];
 ---
 
 <header
-  class="bg-transparent flex flex-col md:flex-row items-center md:items-stretch justify-between border border-accent px-7 md:pr-20 py-6"
+  class="box-border w-full max-w-full bg-transparent flex flex-col
+  md:flex-row items-start md:items-stretch justify-between border
+  border-accent px-5 sm:px-7 md:pr-20 py-6 overflow-hidden"
 >
-  <div class="flex flex-col gap-3 max-w-72">
+  <div class="flex flex-col gap-3 max-w-full md:max-w-72 min-w-0">
     <dl>
       <dt class={h4TitleStyle}>Name</dt>
       <dd>
-        <h1 class="text-4xl font-extrabold font-display">
+        <h1
+          class="text-3xl sm:text-4xl font-extrabold font-display wrap-break-word"
+        >
           Juan Esteban Cardona García
         </h1>
       </dd>
@@ -21,7 +43,9 @@ const linkStyle = "underline text-ink-secondary text-[13.5px]";
       <dd class="font-semibold">Senior Software Engineer</dd>
     </dl>
 
-    <p class="bg-accent-soft rounded-full py-1 px-2 font-mono w-fit text-accent-ink text-[11px] font-semibold">
+    <p
+      class="bg-accent-soft rounded-full py-1 px-2 font-mono w-fit max-w-full text-accent-ink text-[11px] font-semibold whitespace-normal break-words"
+    >
       4+ yrs · full-stack & applied AI
     </p>
 
@@ -31,25 +55,32 @@ const linkStyle = "underline text-ink-secondary text-[13.5px]";
     </dl>
   </div>
 
-  <div class="flex flex-col md:flex-row gap-5 mt-10 md:mt-0">
-    <div class="h-px bg-line self-stretch md:hidden flex" aria-hidden="true"></div>
-    <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true"></div>
+  <div
+    class="flex flex-col md:flex-row gap-5 mt-8 md:mt-0 w-full md:w-auto min-w-0"
+  >
+    <div class="h-px bg-line w-full md:hidden" aria-hidden="true"></div>
+    <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true">
+    </div>
 
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-col gap-1 min-w-0 w-full">
       <h2 class={h4TitleStyle}>Contact</h2>
-      <ul class="flex flex-col gap-1">
-        <li><a href="tel:+573108425208" class={linkStyle}>+57 310 842 5208</a></li>
-        <li><a href="mailto:juanestebancg2806@gmail.com" class={linkStyle}>juanestebancg2806@gmail.com</a></li>
-        <li>
-          <a href="https://github.com/juanestebancg2806" class={linkStyle} target="_blank" rel="noopener noreferrer">
-            github.com/juanestebancg2806
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/juanestebancg/" class={linkStyle} target="_blank" rel="noopener noreferrer">
-            linkedin.com/in/juanestebancg
-          </a>
-        </li>
+      <ul class="flex flex-col gap-1 min-w-0 w-full">
+        {
+          contacts.map((data) => {
+            return (
+              <li class="min-w-0">
+                <a
+                  href={data.href}
+                  class={`${linkStyle} wrap-break-word`}
+                  rel={data.external ? "noopener noreferrer" : ""}
+                  target={data.external ? "_blank" : ""}
+                >
+                  {data.label}
+                </a>
+              </li>
+            );
+          })
+        }
       </ul>
     </div>
   </div>
