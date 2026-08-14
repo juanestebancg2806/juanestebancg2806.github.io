@@ -1,0 +1,27 @@
+---
+const navItems = [
+  { label: "Profile", href: "#profile" },
+  { label: "Experience log", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Education & Certifications", href: "#education" },
+  { label: "Stack index", href: "#stack-index" },
+  { label: "Languages & Contact", href: "#contact" },
+];
+---
+
+<nav class="mt-10 font-mono text-[13px]">
+  <ul class="flex flex-row gap-4 flex-wrap items-center">
+    {
+      navItems.map((item, i) => (
+        <li class="min-w-0">
+          <a
+            href={item.href}
+            class="underline underline-offset-4 text-ink-muted hover:text-accent"
+          >
+            {String(i + 1).padStart(2, "0")} {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
