@@ -15,8 +15,14 @@ import { site } from "../content/site";
     <title>{site.title}</title>
   </head>
   <body>
-    <div class="w-full max-w-4xl min-w-0 mx-auto px-3 py-10">
-      <slot />
+    <div
+      class="relative w-full max-w-4xl min-w-0 mx-auto px-3 py-8 sm:px-4 sm:py-12"
+    >
+      <div
+        class="bg-ground-raised border border-line px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
+      >
+        <slot />
+      </div>
     </div>
   </body>
 </html>
@@ -51,6 +57,16 @@ import { site } from "../content/site";
 </script>
 
 <style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   html,
   body {
     margin: 0;
@@ -58,17 +74,15 @@ import { site } from "../content/site";
     min-height: 100%;
     overflow-x: hidden;
     background:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 31px,
-        color-mix(in srgb, var(--color-line) 55%, transparent) 32px
+      radial-gradient(
+        ellipse 90% 55% at 50% -15%,
+        color-mix(in srgb, var(--color-accent-soft) 55%, transparent),
+        transparent 70%
       ),
-      repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 31px,
-        color-mix(in srgb, var(--color-line) 55%, transparent) 32px
+      radial-gradient(
+        ellipse 70% 40% at 100% 100%,
+        color-mix(in srgb, var(--color-structural) 8%, transparent),
+        transparent 65%
       ),
       var(--color-ground);
   }

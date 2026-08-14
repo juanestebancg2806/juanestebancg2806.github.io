@@ -1,0 +1,32 @@
+import { clsx } from "clsx";
+import type { CSSProperties } from "react";
+
+interface ChipProps {
+  label: string;
+  textColor: string;
+  backgroundColor: string;
+  borderColor: string;
+  style?: CSSProperties;
+}
+
+export function Chip({
+  label,
+  textColor,
+  backgroundColor,
+  borderColor,
+  style,
+}: ChipProps) {
+  return (
+    <div
+      className={clsx(
+        "px-2 py-1 rounded-sm border border-solid font-mono text-caption font-medium",
+        textColor,
+        backgroundColor,
+        borderColor,
+      )}
+      style={style}
+    >
+      {label}
+    </div>
+  );
+}

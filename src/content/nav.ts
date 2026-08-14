@@ -14,6 +14,12 @@ export const sheets = {
     sheetTitle: "Sheet 02",
     color: "var(--color-blue-text)",
   },
+  projects: {
+    id: "projects",
+    title: "Projects",
+    sheetTitle: "Sheet 03",
+    color: "var(--color-rose-text)",
+  },
 } as const satisfies Record<string, SheetMeta>;
 
 /** Sheet index links (matches current nav / mock destinations). */

@@ -23,3 +23,17 @@ export interface SheetMeta {
   sheetTitle: string;
   color: string;
 }
+
+export type ProjectKind = "personal" | "client";
+
+export interface Project {
+  name: string;
+  kind: ProjectKind;
+  /** Optional year shown on the kind chip, e.g. "Personal project · 2025" */
+  year?: number;
+  overview: {
+    description: string;
+    repositoryUrl?: string;
+  };
+  stack: string[];
+}

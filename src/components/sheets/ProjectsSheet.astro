@@ -1,0 +1,20 @@
+---
+import SheetCard from "../ui/SheetCard.astro";
+import { sheets } from "../../content/nav";
+import { ProjectItem } from "./ProjectItem";
+import { projects } from "../../content/projects";
+
+const sheet = sheets.projects;
+---
+
+<section id={sheet.id} class="sheet">
+  <SheetCard
+    title={sheet.title}
+    sheetTitle={sheet.sheetTitle}
+    color={sheet.color}
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 *:min-w-0 *:w-full">
+      {projects.map((project) => <ProjectItem {...project} client:load />)}
+    </div>
+  </SheetCard>
+</section>

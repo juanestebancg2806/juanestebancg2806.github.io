@@ -1,14 +1,15 @@
 ---
 import { contacts, site } from "../../content/site";
 
-const h4TitleStyle = "text-structural text-[11px] uppercase font-mono";
+const labelStyle =
+  "font-mono text-caption uppercase tracking-widest text-structural";
 const linkStyle =
-  "underline text-ink-secondary text-[13.5px] hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
+  "text-body-sm underline text-ink-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
 ---
 
 <header
   data-presentation-card
-  class="relative box-border w-full max-w-full min-w-0 bg-transparent flex flex-col
+  class="relative box-border w-full max-w-full min-w-0 bg-ground-raised flex flex-col
   md:flex-row items-start md:items-stretch justify-between border
   border-transparent px-5 sm:px-7 md:pr-20 py-6"
 >
@@ -18,30 +19,30 @@ const linkStyle =
   </svg>
   <div class="flex flex-col gap-3 max-w-full md:max-w-72 min-w-0">
     <dl>
-      <dt class={h4TitleStyle}>Name</dt>
+      <dt class={labelStyle}>Name</dt>
       <dd>
-        <h1
-          class="text-3xl sm:text-4xl font-extrabold font-display wrap-anywhere"
-        >
+        <h1 class="font-display text-display font-extrabold wrap-anywhere">
           {site.name}
         </h1>
       </dd>
     </dl>
 
     <dl>
-      <dt class={h4TitleStyle}>Role</dt>
-      <dd class="font-semibold">{site.role}</dd>
+      <dt class={labelStyle}>Role</dt>
+      <dd class="text-body font-semibold">{site.role}</dd>
     </dl>
 
     <p
-      class="bg-accent-soft rounded-full py-1 px-2 font-mono w-fit max-w-full text-accent-ink text-[11px] font-semibold whitespace-normal break-words"
+      class="font-mono text-caption bg-accent-soft rounded-full py-1 px-2 w-fit max-w-full text-accent-ink font-semibold whitespace-normal break-words"
     >
       {site.badge}
     </p>
 
     <dl>
-      <dt class={h4TitleStyle}>Rev</dt>
-      <dd class="font-mono text-[13px] text-ink-muted">{site.rev}</dd>
+      <dt class={labelStyle}>Rev</dt>
+      <dd class="font-mono text-meta tracking-wide text-ink-muted tabular-nums">
+        {site.rev}
+      </dd>
     </dl>
   </div>
 
@@ -53,7 +54,7 @@ const linkStyle =
     </div>
 
     <div class="flex flex-col gap-1 min-w-0 w-full">
-      <h2 class={h4TitleStyle}>Contact</h2>
+      <h2 class={labelStyle}>Contact</h2>
       <ul class="flex flex-col gap-1 min-w-0 w-full">
         {
           contacts.map((data) => {

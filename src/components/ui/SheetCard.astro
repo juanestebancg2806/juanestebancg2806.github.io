@@ -12,20 +12,20 @@ const { title, sheetTitle, color } = Astro.props;
 
 <div>
   <HorizontalSeparator color={color} />
-  <div class="flex flex-row items-baseline gap-3 mt-5">
+  <div class="mt-4 flex flex-row items-baseline gap-3">
     <span
-      class="font-mono text-[11px] tracking-widest whitespace-nowrap shrink-0"
+      class="shrink-0 whitespace-nowrap font-mono text-caption uppercase tracking-widest"
       style={`color: ${color}`}
     >
       {sheetTitle}
     </span>
     <h2
-      class="font-display text-ink font-bold text-xl leading-none whitespace-nowrap"
+      class="whitespace-nowrap font-display text-heading font-bold text-ink"
     >
       {title}
     </h2>
   </div>
-  <div class="mt-5">
+  <div class="mt-4">
     <slot />
   </div>
 </div>
