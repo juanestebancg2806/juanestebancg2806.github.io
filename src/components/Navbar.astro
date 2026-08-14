@@ -9,14 +9,17 @@ const navItems = [
 ];
 ---
 
-<nav class="mt-10 font-mono text-[13px]">
-  <ul class="flex flex-row gap-4 flex-wrap items-center">
+<nav
+  aria-label="Sheet index"
+  class="mt-10 border-y border-line py-2.5 font-mono text-[13px] tracking-wide"
+>
+  <ul class="flex flex-wrap gap-x-5 gap-y-2 items-center">
     {
       navItems.map((item, i) => (
-        <li class="min-w-0">
+        <li>
           <a
             href={item.href}
-            class="underline underline-offset-4 text-ink-muted hover:text-accent"
+            class="underline underline-offset-4 text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             {String(i + 1).padStart(2, "0")} {item.label}
           </a>
