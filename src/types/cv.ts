@@ -29,10 +29,12 @@ export type ProjectKind = "personal" | "client";
 export interface Project {
   name: string;
   kind: ProjectKind;
-  /** Optional year shown on the kind chip, e.g. "Personal project · 2025" */
+  /** Optional year shown on the kind chip, e.g. "Personal · 2025" */
   year?: number;
   overview: {
     description: string;
+    /** Public production URL when the project is live */
+    liveUrl?: string;
     repositoryUrl?: string;
   };
   stack: string[];

@@ -69,15 +69,29 @@ export const ProjectItem: React.FC<Project> = ({
           <p className="flex-1 text-body text-ink-secondary">
             {overview.description}
           </p>
-          {overview.repositoryUrl ? (
-            <a
-              href={overview.repositoryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              Repository
-            </a>
+          {overview.liveUrl || overview.repositoryUrl ? (
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              {overview.liveUrl ? (
+                <a
+                  href={overview.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  Live site
+                </a>
+              ) : null}
+              {overview.repositoryUrl ? (
+                <a
+                  href={overview.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  Repository
+                </a>
+              ) : null}
+            </div>
           ) : null}
         </div>
       ) : (

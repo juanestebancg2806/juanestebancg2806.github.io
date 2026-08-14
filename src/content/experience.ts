@@ -6,10 +6,10 @@ export const experience: Experience[] = [
     role: "Senior Software Engineer",
     company: "MoneyGram",
     responsibilities: [
-      "Leading development of a full-stack reporting platform across web, mobile, and backend, using AI-assisted tools (Cursor + Claude) to accelerate architecture decisions, code reviews, and feature optimization.",
-      "Designing backend services with Node.js and Express, including a tRPC BFF layer for type-safe frontend-backend communication, and cross-platform frontends with React Native Web, Next.js, and TypeScript.",
-      "Configured Amazon SQS FIFO queues for scalable, independent worker processing and high-throughput ordered task execution.",
-      "Defined a Turborepo monorepo architecture and refactored GitLab CI/CD pipelines with modular scripts and parallel execution.",
+      "Leading the development of a full-stack reporting platform across web, mobile, and backend, leveraging AI-assisted tools (Cursor + Claude) to accelerate architecture decisions, code reviews, and feature optimization.",
+      "Designing and implementing backend services with Node.js and Express, including a tRPC BFF layer for type-safe frontend-backend communication, and building cross-platform frontends with React Native Web, Next.js, and TypeScript.",
+      "Integrated Amazon SQS FIFO queues to decouple and orchestrate worker processing; scaled the worker fleet on ECS with autoscaling policies based on queue depth and message age, and implemented PostgreSQL connection budgeting to support safe horizontal scaling under high load.",
+      "Defined and maintained a Turborepo monorepo architecture and refactored GitLab CI/CD pipelines with modular scripts, build optimization, and parallel execution for streamlined deployments.",
     ],
     stack: [
       "TypeScript",
