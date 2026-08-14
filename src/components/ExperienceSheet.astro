@@ -1,0 +1,130 @@
+---
+import SheetCard from "./SheetCard.astro";
+import ExperienceItem from "./ExperienceItem.astro";
+import { clsx } from "clsx";
+
+const experience = [
+  {
+    date: "11/2025 — Present",
+    role: "Senior Software Engineer",
+    company: "MoneyGram",
+    responsibilities: [
+      "Leading development of a full-stack reporting platform across web, mobile, and backend, using AI-assisted tools (Cursor + Claude) to accelerate architecture decisions, code reviews, and feature optimization.",
+      "Designing backend services with Node.js and Express, including a tRPC BFF layer for type-safe frontend-backend communication, and cross-platform frontends with React Native Web, Next.js, and TypeScript.",
+      "Configured Amazon SQS FIFO queues for scalable, independent worker processing and high-throughput ordered task execution.",
+      "Defined a Turborepo monorepo architecture and refactored GitLab CI/CD pipelines with modular scripts and parallel execution.",
+    ],
+    stack: [
+      "TypeScript",
+      "React Native",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "tRPC",
+      "Turborepo",
+    ],
+  },
+  {
+    date: "09/2024 — 11/2025",
+    role: "Software Engineer",
+    company: "CI&T",
+    responsibilities: [
+      "Developed backend services with Java 11, Spring Boot, and GraphQL (DGS); designed Node.js APIs for modern frontend applications.",
+      "Built scalable micro-frontend platforms using React and Feature Hub.",
+      "Mentored interns and guided their onboarding to production projects with Next.js and Java Spring Boot.",
+    ],
+    stack: [
+      "TypeScript",
+      "React.js",
+      "Java 11",
+      "Spring Boot",
+      "GraphQL",
+      "Node.js",
+    ],
+  },
+  {
+    date: "02/2024 — 09/2024",
+    role: "Technical Lead, part-time",
+    company: "Felix Vita",
+    responsibilities: [
+      "Led frontend and mobile development of a generative AI healthcare product — website with Astro + Sanity, mobile app with React Native (Expo), Redux, and WebSockets, deployed via AWS Amplify + EAS.",
+      "Built backend with Python (FastAPI) and Java (Spring Boot, Spring Cloud) microservices; integrated AWS Cognito for auth and SES for transactional email.",
+      "Delivered a Twilio SMS backend with Celery, Redis, PostgreSQL, FastAPI; provisioned infrastructure with Terraform and automated CI/CD.",
+    ],
+    stack: [
+      "Astro",
+      "React Native",
+      "FastAPI",
+      "Spring Boot",
+      "Terraform",
+      "AWS",
+    ],
+  },
+  {
+    date: "02/2023 — 09/2024",
+    role: "Full Stack Developer",
+    company: "Bld.ai",
+    responsibilities: [
+      "Led front-end development of a machine learning application for British Petroleum — a calculator-style interface in React and TypeScript; owned architecture, styling, and maintainability.",
+      "Contributed to Node.js backend development supporting front-end features and data processing workflows.",
+    ],
+    stack: [
+      "React.js",
+      "TypeScript",
+      "Redux-Toolkit",
+      "Tailwind",
+      "Node.js",
+      "DynamoDB",
+    ],
+  },
+  {
+    date: "08/2022 — 01/2023",
+    role: "Machine Learning Engineer, part-time",
+    company: "Deepvision",
+    responsibilities: [
+      "Trained and optimized neural networks for makeup product classification using Python, TensorFlow, and Scikit-learn; participated in AWS cloud deployment.",
+    ],
+    stack: ["Python", "TensorFlow", "Scikit-learn", "AWS"],
+  },
+  {
+    date: "01/2022 — 02/2023",
+    role: "Full Stack Developer",
+    company: "Perficient Latin America",
+    responsibilities: [
+      "Developed e-commerce backend features with Java 8 and Spring Boot; built frontend features with Angular and React.",
+    ],
+    stack: ["TypeScript", "React.js", "Angular", "Java 8", "Spring Boot"],
+  },
+];
+---
+
+<section id="experience">
+  <SheetCard
+    title="Experience log"
+    sheetTitle="Sheet 02"
+    color="var(--color-blue-text)"
+  >
+    <div class="relative flex gap-4">
+      <div class="w-px shrink-0 self-stretch bg-line" aria-hidden="true"></div>
+      <div class="flex min-w-0 flex-1 flex-col gap-8">
+        {
+          experience.map((item, i) => (
+            <article class="relative">
+              <div
+                class={clsx(
+                  // Pull back by the row gap and center on the 1px line.
+                  "absolute -left-4 size-3 -translate-x-1/2 rounded-full border border-solid",
+                  i === 0
+                    ? "border-accent bg-accent"
+                    : "border-line-strong bg-ground",
+                )}
+                aria-hidden="true"
+              />
+              <ExperienceItem {...item} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </SheetCard>
+</section>

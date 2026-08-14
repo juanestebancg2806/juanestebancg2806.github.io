@@ -1,0 +1,9 @@
+---
+interface Props {
+  color: string;
+}
+const { color } = Astro.props;
+---
+
+<div class="w-full h-0.5 bg-line mt-10" style={`background-color: ${color};`}>
+</div>

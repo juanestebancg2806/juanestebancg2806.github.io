@@ -1,0 +1,49 @@
+---
+import Chip from "./Chip.astro";
+
+interface Props {
+  date: string;
+  role: string;
+  company: string;
+  responsibilities: string[];
+  stack: string[];
+}
+
+const { date, role, company, responsibilities, stack } = Astro.props;
+---
+
+<div class="flex flex-col">
+  <span
+    class="mb-1.5 font-mono text-[12px] tracking-wide text-ink-muted tabular-nums"
+  >
+    {date}
+  </span>
+  <h3 class="mb-2.5 text-base font-display">
+    <span class="font-bold text-ink">{role}</span>
+    <span class="font-normal text-ink-secondary"> — {company}</span>
+  </h3>
+  <ul class="mb-3 space-y-1.5">
+    {
+      responsibilities.map((responsibility) => (
+        <li class="relative pl-4 text-[14.5px] leading-relaxed text-ink-secondary">
+          <span class="absolute left-0 text-ink-muted" aria-hidden="true">
+            –
+          </span>
+          {responsibility}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="flex flex-wrap gap-1.5">
+    {
+      stack.map((item) => (
+        <Chip
+          label={item}
+          textColor="text-ink-secondary"
+          backgroundColor="bg-ground-raised"
+          borderColor="border-line-strong"
+        />
+      ))
+    }
+  </div>
+</div>
