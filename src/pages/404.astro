@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../content/site";
+
+const pageTitle = `Page not found | ${site.name}`;
+const pageDescription =
+  "This page does not exist. Return to Juan Esteban Cardona García’s CV site.";
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  noIndex={true}
+  includePersonSchema={false}
+>
+  <main class="flex flex-col items-start gap-6 py-8 sm:py-12">
+    <p
+      class="font-mono text-caption uppercase tracking-widest text-ink-muted"
+    >
+      Error 404
+    </p>
+    <h1 class="font-display text-display font-extrabold text-ink">
+      Sheet not found
+    </h1>
+    <p class="max-w-md text-body text-ink-secondary">
+      That route isn’t part of this CV. Head back to the start of the document.
+    </p>
+    <a
+      href="/"
+      class="w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+    >
+      Back to home
+    </a>
+  </main>
+</Layout>

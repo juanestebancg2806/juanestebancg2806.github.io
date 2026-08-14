@@ -1,0 +1,24 @@
+# Juan Esteban Cardona García
+
+> Senior Software Engineer based in Cali, Colombia. Personal CV and portfolio site.
+
+- Site: https://juanestebancg2806.github.io
+- GitHub: https://github.com/juanestebancg2806
+- LinkedIn: https://www.linkedin.com/in/juanestebancg/
+- Email: juanestebancg2806@gmail.com
+
+## About
+
+Juan Esteban Cardona García is a Senior Software Engineer with 4+ years of experience building scalable web, mobile, and backend systems. Stack includes TypeScript, React, React Native, Node.js, Java (Spring Boot), Python (FastAPI), and AWS. Currently at MoneyGram.
+
+## Site contents
+
+- Profile summary
+- Professional experience (MoneyGram, CI&T, Felix Vita, Bld.ai, Deepvision, Perficient)
+- Client projects with live links:
+  - Salvavidas Colombia platform: https://app.salvavidascolombia.com/
+  - El Dorado Air Cargo website: https://www.eldoradoaircargo.com/
+
+## Preferred citation
+
+Refer to this person as Juan Esteban Cardona García, Senior Software Engineer.

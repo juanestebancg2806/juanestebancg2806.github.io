@@ -1,6 +1,38 @@
 ---
 import "../styles/global.css";
-import { site } from "../content/site";
+import { contacts, site } from "../content/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+  /** Set false on utility pages (e.g. 404) */
+  includePersonSchema?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noIndex = false,
+  includePersonSchema = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, site.url).href;
+const sameAs = contacts.filter((c) => c.external).map((c) => c.href);
+const email = contacts
+  .find((c) => c.href.startsWith("mailto:"))
+  ?.href.replace("mailto:", "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email,
+  sameAs,
+  description: site.description,
+};
 ---
 
 <!doctype html>
@@ -8,11 +40,33 @@ import { site } from "../content/site";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
+    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : null}
+    {!noIndex ? <link rel="canonical" href={canonicalUrl} /> : null}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>{site.title}</title>
+    <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={noIndex ? site.url : canonicalUrl} />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {
+      includePersonSchema ? (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        />
+      ) : null
+    }
   </head>
   <body>
     <div

@@ -22,7 +22,13 @@ const linkStyle =
       <dt class={labelStyle}>Name</dt>
       <dd>
         <h1 class="font-display text-display font-extrabold wrap-anywhere">
-          {site.name}
+          <a
+            href="/"
+            class="text-inherit no-underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            aria-label="Back to top"
+          >
+            {site.name}
+          </a>
         </h1>
       </dd>
     </dl>

@@ -5,9 +5,10 @@ export const site = {
   role: "Senior Software Engineer",
   badge: "4+ yrs · full-stack & applied AI",
   rev: "2026.08 — Cali, CO",
+  url: "https://juanestebancg2806.github.io",
   title: "Juan Esteban Cardona - Senior Software Engineer",
   description:
-    "Juan Esteban Cardona García — Senior Software Engineer with 4+ years of experience in full-stack development and applied AI.",
+    "Juan Esteban Cardona García — Senior Software Engineer in Cali, Colombia. Full-stack web, mobile, and backend with TypeScript, React, React Native, Node.js, Java, and AWS.",
 } as const;
 
 export const contacts: Contact[] = [
