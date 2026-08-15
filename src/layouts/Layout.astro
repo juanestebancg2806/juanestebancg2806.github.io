@@ -96,31 +96,51 @@ const jsonLd = {
 
     const show = (sheet: Element) => sheet.classList.add("is-visible");
 
+    /** Reveal hash target + scroll after layout (native hash scroll often loses to opacity/IO/smooth). */
+    const scrollToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const sheet = el.classList.contains("sheet")
+        ? el
+        : el.closest(".sheet");
+      if (sheet) show(sheet);
+
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+
     if (reduceMotion || !("IntersectionObserver" in window)) {
       sheets.forEach(show);
-      return;
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            show(entry.target);
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+      );
+
+      sheets.forEach((sheet) => observer.observe(sheet));
+
+      // Reveal immediately if keyboard focus lands in a still-hidden sheet.
+      document.addEventListener("focusin", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const sheet = target.closest(".sheet");
+        if (sheet) show(sheet);
+      });
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          show(entry.target);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
-    );
-
-    sheets.forEach((sheet) => observer.observe(sheet));
-
-    // Reveal immediately if keyboard focus lands in a still-hidden sheet.
-    document.addEventListener("focusin", (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const sheet = target.closest(".sheet");
-      if (sheet) show(sheet);
-    });
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    // Hydration / late layout can undo the first scroll (e.g. React islands).
+    window.addEventListener("load", scrollToHash, { once: true });
   }
 
   revealSheets();
