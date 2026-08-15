@@ -59,9 +59,9 @@ const linkStyle =
     <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true">
     </div>
 
-    <div class="flex flex-col gap-1 min-w-0 w-full">
-      <h2 class={labelStyle}>Contact</h2>
-      <ul class="flex flex-col gap-1 min-w-0 w-full">
+    <div class="flex min-w-0 w-full flex-col gap-1">
+      <p class={labelStyle}>Contact</p>
+      <ul class="flex min-w-0 w-full flex-col gap-1">
         {
           contacts.map((data) => {
             return (
@@ -69,10 +69,13 @@ const linkStyle =
                 <a
                   href={data.href}
                   class={`${linkStyle} wrap-anywhere`}
-                  rel={data.external ? "noopener noreferrer" : ""}
-                  target={data.external ? "_blank" : ""}
+                  rel={data.external ? "noopener noreferrer" : undefined}
+                  target={data.external ? "_blank" : undefined}
                 >
                   {data.label}
+                  {data.external ? (
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  ) : null}
                 </a>
               </li>
             );

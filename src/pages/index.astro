@@ -1,20 +1,28 @@
 ---
 import Navbar from "../components/layout/Navbar.astro";
 import PresentationCard from "../components/layout/PresentationCard.astro";
+import SiteFooter from "../components/layout/SiteFooter.astro";
 import Layout from "../layouts/Layout.astro";
 import ProfileSheet from "../components/sheets/ProfileSheet.astro";
 import ExperienceSheet from "../components/sheets/ExperienceSheet.astro";
 import ProjectsSheet from "../components/sheets/ProjectsSheet.astro";
 import EducationAndCertsSheet from "../components/sheets/EducationAndCertsSheet.astro";
+import StackIndexSheet from "../components/sheets/StackIndexSheet.astro";
+import LanguagesContactSheet from "../components/sheets/LanguagesContactSheet.astro";
 ---
 
 <Layout>
   <main>
     <PresentationCard />
     <Navbar />
-    <ProfileSheet />
-    <ExperienceSheet />
-    <ProjectsSheet />
-    <EducationAndCertsSheet />
+    <div id="main-content" tabindex="-1">
+      <ProfileSheet />
+      <ExperienceSheet />
+      <ProjectsSheet />
+      <EducationAndCertsSheet />
+      <StackIndexSheet />
+      <LanguagesContactSheet />
+    </div>
   </main>
+  <SiteFooter />
 </Layout>

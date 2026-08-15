@@ -14,22 +14,21 @@ const mainInfo = [activity.description, activity.additionalInfo].filter(
 );
 ---
 
-{/* `contents` lets title/date join the parent grid so the date column is shared */}
-<article class="contents">
-  <h3 class="min-w-0 font-display text-body font-bold text-ink">
+<article
+  class:list={[
+    "col-span-2 grid grid-cols-subgrid gap-x-3 gap-y-1",
+    isLast ? "mb-0" : "mb-5",
+  ]}
+>
+  <h4 class="min-w-0 font-display text-body font-bold text-ink">
     {activity.title}
-  </h3>
+  </h4>
   <span
-    class="justify-self-end self-baseline font-mono text-meta text-ink-muted tabular-nums whitespace-nowrap tracking-wide"
+    class="justify-self-end self-baseline font-mono text-meta tracking-wide text-ink-muted tabular-nums whitespace-nowrap"
   >
     {activity.date}
   </span>
-  <div
-    class:list={[
-      "col-span-2 flex flex-col gap-1",
-      isLast ? "mb-0" : "mb-5",
-    ]}
-  >
+  <div class="col-span-2 flex flex-col gap-1">
     {
       mainInfo.map((info) => (
         <p class="text-body-sm text-ink-secondary">{info}</p>
@@ -38,12 +37,15 @@ const mainInfo = [activity.description, activity.additionalInfo].filter(
     {
       activity.credentialLink && (
         <a
-          class="mt-0.5 w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+          class="mt-0.5 w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           href={activity.credentialLink}
           target="_blank"
           rel="noopener noreferrer"
         >
           View credential →
+          <span class="sr-only">
+            {` for ${activity.title} (opens in a new tab)`}
+          </span>
         </a>
       )
     }

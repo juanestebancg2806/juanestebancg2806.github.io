@@ -6,5 +6,8 @@ interface Props {
 const { color, style } = Astro.props;
 ---
 
-<div class="w-full h-0.5 mt-8" style={`background-color: ${color}; ${style}`}>
-</div>
+<div
+  class="mt-8 h-0.5 w-full"
+  style={`background-color: ${color}; ${style ?? ""}`}
+  aria-hidden="true"
+></div>

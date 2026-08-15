@@ -26,14 +26,26 @@ export const sheets = {
     sheetTitle: "Sheet 04",
     color: "var(--color-violet-text)",
   },
+  stack: {
+    id: "stack",
+    title: "Stack index",
+    sheetTitle: "Sheet 05",
+    color: "var(--color-ink-muted)",
+  },
+  contact: {
+    id: "contact",
+    title: "Languages & contact",
+    sheetTitle: "Sheet 06",
+    color: "var(--color-amber-text)",
+  },
 } as const satisfies Record<string, SheetMeta>;
 
-/** Sheet index links (matches current nav / mock destinations). */
+/** Sheet index links. */
 export const navItems: NavItem[] = [
   { label: "Profile", href: "#profile" },
   { label: "Experience log", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Education & certifications", href: "#educationAndCerts" },
-  { label: "Stack index", href: "#stack-index" },
-  { label: "Languages & Contact", href: "#contact" },
+  { label: "Stack index", href: "#stack" },
+  { label: "Languages & contact", href: "#contact" },
 ];

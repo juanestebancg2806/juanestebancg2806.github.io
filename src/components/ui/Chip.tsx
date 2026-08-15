@@ -17,9 +17,9 @@ export function Chip({
   style,
 }: ChipProps) {
   return (
-    <div
+    <span
       className={clsx(
-        "px-2 py-1 rounded-sm border border-solid font-mono text-caption font-medium",
+        "rounded-sm border border-solid px-2 py-1 font-mono text-caption font-medium",
         textColor,
         backgroundColor,
         borderColor,
@@ -27,6 +27,6 @@ export function Chip({
       style={style}
     >
       {label}
-    </div>
+    </span>
   );
 }

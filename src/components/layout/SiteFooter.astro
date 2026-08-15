@@ -1,0 +1,15 @@
+---
+import { site } from "../../content/site";
+import { sheets } from "../../content/nav";
+
+const host = new URL(site.url).host;
+const sheetCount = String(Object.keys(sheets).length).padStart(2, "0");
+---
+
+<footer
+  class="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 font-mono text-caption text-ink-muted"
+  aria-label="Document footer"
+>
+  <span>{host}</span>
+  <span>Sheet set 01–{sheetCount}</span>
+</footer>

@@ -29,16 +29,18 @@ const { date, role, company, responsibilities, stack } = Astro.props;
       ))
     }
   </ul>
-  <div class="flex flex-wrap gap-1.5">
+  <ul class="flex flex-wrap gap-1.5" aria-label={`${role} at ${company} stack`}>
     {
       stack.map((item) => (
-        <Chip
-          label={item}
-          textColor="text-ink-secondary"
-          backgroundColor="bg-ground"
-          borderColor="border-line-strong"
-        />
+        <li>
+          <Chip
+            label={item}
+            textColor="text-ink-secondary"
+            backgroundColor="bg-ground"
+            borderColor="border-line-strong"
+          />
+        </li>
       ))
     }
-  </div>
+  </ul>
 </div>

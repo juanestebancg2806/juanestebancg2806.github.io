@@ -1,0 +1,24 @@
+---
+import SheetCard from "../ui/SheetCard.astro";
+import { sheets } from "../../content/nav";
+import { stackCategories } from "../../content/stack";
+import StackGroup from "./StackGroup.astro";
+
+const sheet = sheets.stack;
+---
+
+<section id={sheet.id} class="sheet">
+  <SheetCard
+    title={sheet.title}
+    sheetTitle={sheet.sheetTitle}
+    color={sheet.color}
+  >
+    <div class="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+      {
+        stackCategories.map((category) => (
+          <StackGroup category={category} />
+        ))
+      }
+    </div>
+  </SheetCard>
+</section>

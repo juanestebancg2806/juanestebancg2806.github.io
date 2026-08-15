@@ -20,12 +20,14 @@ src/
 │   ├── projects.ts
 │   ├── projectKind.ts
 │   ├── educationAndCerts.ts
+│   ├── stack.ts
+│   ├── languagesAndContact.ts
 │   └── nav.ts        # Sheet index + implemented sheet meta
 ├── types/            # Shared CV types (cv.ts)
 ├── components/
 │   ├── ui/           # Reusable primitives (Chip, SheetCard, SectionTitle, …)
-│   ├── layout/       # Presentation card, navbar
-│   └── sheets/       # Profile, Experience, Projects, Education sheets + items
+│   ├── layout/       # Presentation card, navbar, footer
+│   └── sheets/       # Profile → Languages sheets + items
 ├── layouts/          # Document shell (SEO meta, JSON-LD, atmosphere)
 ├── pages/            # index, 404, robots.txt
 └── styles/           # Design tokens + global CSS

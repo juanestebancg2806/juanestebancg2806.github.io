@@ -47,3 +47,16 @@ export interface Activity {
   additionalInfo?: string;
   credentialLink?: string;
 }
+
+export type StackTone = "violet" | "blue" | "teal" | "amber" | "rose";
+
+export interface StackCategory {
+  title: string;
+  tone: StackTone;
+  items: string[];
+}
+
+export interface Language {
+  name: string;
+  level: string;
+}

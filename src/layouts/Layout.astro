@@ -69,11 +69,17 @@ const jsonLd = {
     }
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-line focus:bg-ground-raised focus:px-3 focus:py-2 focus:font-mono focus:text-meta focus:font-semibold focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+    >
+      Skip to content
+    </a>
     <div
-      class="relative w-full max-w-4xl min-w-0 mx-auto px-3 py-8 sm:px-4 sm:py-12"
+      class="relative mx-auto w-full min-w-0 max-w-4xl px-3 py-8 sm:px-4 sm:py-12"
     >
       <div
-        class="bg-ground-raised border border-line px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
+        class="border border-line bg-ground-raised px-5 py-8 sm:px-8 sm:py-10 md:px-10 md:py-12"
       >
         <slot />
       </div>
@@ -88,8 +94,10 @@ const jsonLd = {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    const show = (sheet: Element) => sheet.classList.add("is-visible");
+
     if (reduceMotion || !("IntersectionObserver" in window)) {
-      sheets.forEach((sheet) => sheet.classList.add("is-visible"));
+      sheets.forEach(show);
       return;
     }
 
@@ -97,7 +105,7 @@ const jsonLd = {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
+          show(entry.target);
           observer.unobserve(entry.target);
         }
       },
@@ -105,6 +113,14 @@ const jsonLd = {
     );
 
     sheets.forEach((sheet) => observer.observe(sheet));
+
+    // Reveal immediately if keyboard focus lands in a still-hidden sheet.
+    document.addEventListener("focusin", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const sheet = target.closest(".sheet");
+      if (sheet) show(sheet);
+    });
   }
 
   revealSheets();
