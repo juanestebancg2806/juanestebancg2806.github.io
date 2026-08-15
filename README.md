@@ -14,19 +14,22 @@ Personal curriculum vitae site for **Juan Esteban Cardona García**, Senior Soft
 ```text
 src/
 ├── content/          # CV copy and structured data
-│   ├── site.ts       # Name, role, contacts, meta
+│   ├── site.ts       # Name, role, contacts, meta, site URL
 │   ├── profile.ts
 │   ├── experience.ts
+│   ├── projects.ts
+│   ├── projectKind.ts
+│   ├── educationAndCerts.ts
 │   └── nav.ts        # Sheet index + implemented sheet meta
-├── types/            # Shared CV types
+├── types/            # Shared CV types (cv.ts)
 ├── components/
-│   ├── ui/           # Reusable primitives (Chip, SheetCard, …)
+│   ├── ui/           # Reusable primitives (Chip, SheetCard, SectionTitle, …)
 │   ├── layout/       # Presentation card, navbar
-│   └── sheets/       # Profile, experience sections
-├── layouts/
-├── pages/
-└── styles/
-public/               # Favicons and static assets
+│   └── sheets/       # Profile, Experience, Projects, Education sheets + items
+├── layouts/          # Document shell (SEO meta, JSON-LD, atmosphere)
+├── pages/            # index, 404, robots.txt
+└── styles/           # Design tokens + global CSS
+public/               # Favicons, llm.txt, static assets
 design/               # HTML mockup reference
 ```
 

@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  color?: string;
+}
+
+const { title, color = "var(--color-structural)" } = Astro.props;
+---
+
+<div class="mb-3 w-full">
+  <h3
+    class="font-mono text-caption uppercase tracking-widest"
+    style={`color: ${color};`}
+  >
+    {title}
+  </h3>
+  <div class="mt-1 h-px w-full bg-line" aria-hidden="true"></div>
+</div>

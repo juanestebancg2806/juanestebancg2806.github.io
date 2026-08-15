@@ -39,3 +39,11 @@ export interface Project {
   };
   stack: string[];
 }
+
+export interface Activity {
+  title: string;
+  date: string;
+  description: string;
+  additionalInfo?: string;
+  credentialLink?: string;
+}

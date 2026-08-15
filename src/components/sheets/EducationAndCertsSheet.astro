@@ -1,0 +1,65 @@
+---
+import SheetCard from "../ui/SheetCard.astro";
+import { sheets } from "../../content/nav";
+import SectionTitle from "../ui/SectionTitle.astro";
+import ActivityItem from "./ActivityItem.astro";
+import {
+  additionalActivity,
+  certifications,
+  education,
+} from "../../content/educationAndCerts";
+
+const sheet = sheets.educationAndCerts;
+---
+
+<section id={sheet.id} class="sheet">
+  <SheetCard
+    title={sheet.title}
+    sheetTitle={sheet.sheetTitle}
+    color={sheet.color}
+  >
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div class="flex flex-col gap-6">
+        <div>
+          <SectionTitle title="Education" />
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
+            {
+              education.map((activity, i) => (
+                <ActivityItem
+                  activity={activity}
+                  isLast={i === education.length - 1}
+                />
+              ))
+            }
+          </div>
+        </div>
+        <div>
+          <SectionTitle title="Additional activity" />
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
+            {
+              additionalActivity.map((activity, i) => (
+                <ActivityItem
+                  activity={activity}
+                  isLast={i === additionalActivity.length - 1}
+                />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <div>
+        <SectionTitle title="Certifications" />
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
+          {
+            certifications.map((activity, i) => (
+              <ActivityItem
+                activity={activity}
+                isLast={i === certifications.length - 1}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </SheetCard>
+</section>

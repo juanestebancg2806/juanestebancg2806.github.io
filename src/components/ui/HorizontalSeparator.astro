@@ -1,9 +1,10 @@
 ---
 interface Props {
   color: string;
+  style?: string;
 }
-const { color } = Astro.props;
+const { color, style } = Astro.props;
 ---
 
-<div class="w-full h-0.5 mt-8" style={`background-color: ${color};`}>
+<div class="w-full h-0.5 mt-8" style={`background-color: ${color}; ${style}`}>
 </div>
