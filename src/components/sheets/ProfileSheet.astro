@@ -4,6 +4,10 @@ import { profile } from "../../content/profile";
 import { sheets } from "../../content/nav";
 
 const sheet = sheets.profile;
+const paragraphs = profile.summary
+  .split(/\n\s*\n/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
 ---
 
 <section id={sheet.id} class="sheet">
@@ -12,6 +16,12 @@ const sheet = sheets.profile;
     sheetTitle={sheet.sheetTitle}
     color={sheet.color}
   >
-    <p class="text-body text-ink-secondary">{profile.summary}</p>
+    <div class="space-y-4">
+      {
+        paragraphs.map((paragraph) => (
+          <p class="text-body text-ink-secondary">{paragraph}</p>
+        ))
+      }
+    </div>
   </SheetCard>
 </section>

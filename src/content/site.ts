@@ -3,8 +3,8 @@ import type { Contact } from "../types/cv";
 export const site = {
   name: "Juan Esteban Cardona García",
   role: "Senior Software Engineer",
-  badge: "4+ yrs · full-stack & applied AI",
-  rev: "2026.08 — Cali, CO",
+  badge: "Nearly 5 yrs · full-stack & applied AI",
+  rev: "2026.11 — Cali, CO",
   url: "https://juanestebancg2806.github.io",
   title: "Juan Esteban Cardona - Senior Software Engineer",
   description:
