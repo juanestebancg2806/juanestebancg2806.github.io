@@ -1,207 +1,93 @@
 ---
 import { contacts, site } from "../../content/site";
 
-const labelStyle =
-  "font-mono text-caption uppercase tracking-widest text-structural";
-const linkStyle =
-  "text-body-sm underline text-ink-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
+const linkedIn = contacts.find((c) => c.href.includes("linkedin"));
+const email = contacts.find((c) => c.href.startsWith("mailto:"));
+const phone = contacts.find((c) => c.href.startsWith("tel:"));
+const github = contacts.find((c) => c.href.includes("github"));
 ---
 
 <header
-  data-presentation-card
-  class="relative box-border w-full max-w-full min-w-0 bg-ground-raised flex flex-col
-  md:flex-row items-start md:items-stretch justify-between border
-  border-transparent px-5 sm:px-7 md:pr-20 py-6"
+  class="relative grid min-w-0 gap-8 border-b border-line pb-[var(--spacing-section)] pt-1 md:grid-cols-[minmax(0,1.6fr)_minmax(14rem,0.9fr)] md:gap-10"
 >
-  <svg class="presentation-card-border" aria-hidden="true">
-    <path class="presentation-card-border__track"></path>
-    <path class="presentation-card-border__path"></path>
-  </svg>
-  <div class="flex flex-col gap-3 max-w-full md:max-w-72 min-w-0">
-    <dl>
-      <dt class={labelStyle}>Name</dt>
-      <dd>
-        <h1 class="font-display text-display font-extrabold wrap-anywhere">
-          <a
-            href="/"
-            class="text-inherit no-underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            aria-label="Back to top"
-          >
-            {site.name}
-          </a>
-        </h1>
-      </dd>
-    </dl>
-
-    <dl>
-      <dt class={labelStyle}>Role</dt>
-      <dd class="text-body font-semibold">{site.role}</dd>
-    </dl>
-
+  <div class="min-w-0">
     <p
-      class="font-mono text-caption bg-accent-soft rounded-full py-1 px-2 w-fit max-w-full text-accent-ink font-semibold whitespace-normal break-words"
+      class="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted"
     >
-      {site.badge}
+      <span>{site.rev}</span>
+      <span aria-hidden="true">·</span>
+      <span>{site.badge}</span>
     </p>
 
-    <dl>
-      <dt class={labelStyle}>Rev</dt>
-      <dd class="font-mono text-meta tracking-wide text-ink-muted tabular-nums">
-        {site.rev}
-      </dd>
-    </dl>
+    <h1
+      class="max-w-xl font-display text-display font-semibold tracking-tight text-ink wrap-anywhere"
+    >
+      <a
+        href="/"
+        class="text-inherit no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        aria-label="Back to top"
+      >
+        {site.name}
+      </a>
+    </h1>
+
+    <p class="mt-4 text-heading font-semibold text-accent">
+      {site.role}
+    </p>
+
+    <p class="mt-3 max-w-xl text-body text-ink-secondary">
+      {site.tagline}
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center gap-3">
+      <a
+        href="#projects"
+        class="inline-flex items-center bg-accent px-4 py-2.5 text-body-sm font-semibold text-ground-raised transition-colors hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        View projects
+      </a>
+      <a
+        href="#experience"
+        class="inline-flex items-center border border-line-strong px-4 py-2.5 text-body-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Experience
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center px-1 py-2.5 text-body-sm text-ink-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Contact
+      </a>
+    </div>
   </div>
 
-  <div
-    class="flex flex-col md:flex-row gap-5 mt-8 md:mt-0 w-full md:w-auto min-w-0"
+  <aside
+    class="min-w-0 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-1"
+    aria-label="Quick contact"
   >
-    <div class="h-px bg-line w-full md:hidden" aria-hidden="true"></div>
-    <div class="w-px bg-line self-stretch hidden md:flex" aria-hidden="true">
-    </div>
-
-    <div class="flex min-w-0 w-full flex-col gap-1">
-      <p class={labelStyle}>Contact</p>
-      <ul class="flex min-w-0 w-full flex-col gap-1">
-        {
-          contacts.map((data) => {
-            return (
-              <li class="min-w-0">
-                <a
-                  href={data.href}
-                  class={`${linkStyle} wrap-anywhere`}
-                  rel={data.external ? "noopener noreferrer" : undefined}
-                  target={data.external ? "_blank" : undefined}
-                >
-                  {data.label}
-                  {data.external ? (
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  ) : null}
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </div>
-  </div>
-</header>
-
-<style>
-  .presentation-card-border {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .presentation-card-border__track,
-  .presentation-card-border__path {
-    fill: none;
-    stroke-width: 2;
-    stroke-linejoin: miter;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .presentation-card-border__track {
-    stroke: var(--color-line-strong);
-  }
-
-  .presentation-card-border__path {
-    stroke: var(--color-accent);
-    /* Hidden until JS measures the path and starts the draw. */
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-</style>
-
-<script>
-  const STROKE_WIDTH = 2;
-  const PAINT_DURATION_MS = 1000;
-
-  function prefersReducedMotion() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  function getClockwiseRectPath(width: number, height: number) {
-    const inset = STROKE_WIDTH / 2;
-    const right = Math.max(inset, width - inset);
-    const bottom = Math.max(inset, height - inset);
-
-    // Start at the top-left corner, then paint clockwise:
-    // top → right → bottom → left.
-    return `M ${inset},${inset} H ${right} V ${bottom} H ${inset} Z`;
-  }
-
-  function sizeBorder(
-    svg: SVGSVGElement,
-    paths: SVGPathElement[],
-    card: HTMLElement,
-  ) {
-    const { width, height } = card.getBoundingClientRect();
-    if (width === 0 || height === 0) return 0;
-
-    const d = getClockwiseRectPath(width, height);
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    for (const path of paths) path.setAttribute("d", d);
-
-    return paths[0]?.getTotalLength() ?? 0;
-  }
-
-  function paintBorder(path: SVGPathElement, length: number) {
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-
-    if (length === 0 || prefersReducedMotion()) {
-      path.style.strokeDashoffset = "0";
-      return null;
-    }
-
-    return path.animate(
-      [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
+    <p
+      class="mb-3 font-mono text-caption uppercase tracking-[0.14em] text-structural"
+    >
+      Direct
+    </p>
+    <ul class="flex flex-col gap-2">
       {
-        duration: PAINT_DURATION_MS,
-        easing: "linear",
-        fill: "forwards",
-      },
-    );
-  }
-
-  function initBorder(card: HTMLElement) {
-    const svg = card.querySelector(".presentation-card-border");
-    const track = card.querySelector(".presentation-card-border__track");
-    const path = card.querySelector(".presentation-card-border__path");
-
-    if (
-      !(svg instanceof SVGSVGElement) ||
-      !(track instanceof SVGPathElement) ||
-      !(path instanceof SVGPathElement)
-    ) {
-      return;
-    }
-
-    const length = sizeBorder(svg, [track, path], card);
-    const animation = paintBorder(path, length);
-
-    const keepBorderFitted = () => {
-      const nextLength = sizeBorder(svg, [track, path], card);
-      path.style.strokeDasharray = `${nextLength}`;
-      path.style.strokeDashoffset = "0";
-    };
-
-    const observeResize = () => {
-      new ResizeObserver(keepBorderFitted).observe(card);
-    };
-
-    if (animation) {
-      animation.finished.then(observeResize);
-    } else {
-      observeResize();
-    }
-  }
-
-  for (const card of document.querySelectorAll("[data-presentation-card]")) {
-    if (card instanceof HTMLElement) initBorder(card);
-  }
-</script>
+        [phone, email, linkedIn, github].filter(Boolean).map((item) => (
+          <li class="min-w-0">
+            <a
+              href={item!.href}
+              class="block min-w-0 wrap-anywhere text-body-sm text-ink-secondary underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              rel={item!.external ? "noopener noreferrer" : undefined}
+              target={item!.external ? "_blank" : undefined}
+            >
+              {item!.label}
+              {item!.external ? (
+                <span class="sr-only"> (opens in a new tab)</span>
+              ) : null}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+</header>

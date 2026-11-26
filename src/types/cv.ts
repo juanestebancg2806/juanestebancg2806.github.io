@@ -20,8 +20,6 @@ export interface NavItem {
 export interface SheetMeta {
   id: string;
   title: string;
-  sheetTitle: string;
-  color: string;
 }
 
 export type ProjectKind = "personal" | "client";
@@ -48,11 +46,8 @@ export interface Activity {
   credentialLink?: string;
 }
 
-export type StackTone = "violet" | "blue" | "teal" | "amber" | "rose";
-
 export interface StackCategory {
   title: string;
-  tone: StackTone;
   items: string[];
 }
 

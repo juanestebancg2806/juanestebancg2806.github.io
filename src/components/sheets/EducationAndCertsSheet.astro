@@ -13,13 +13,9 @@ const sheet = sheets.educationAndCerts;
 ---
 
 <section id={sheet.id} class="sheet">
-  <SheetCard
-    title={sheet.title}
-    sheetTitle={sheet.sheetTitle}
-    color={sheet.color}
-  >
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-      <div class="flex flex-col gap-6">
+  <SheetCard title={sheet.title}>
+    <div class="grid grid-cols-1 gap-[var(--spacing-stack)] md:grid-cols-2">
+      <div class="flex flex-col gap-[var(--spacing-stack)]">
         <div>
           <SectionTitle title="Education" />
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">

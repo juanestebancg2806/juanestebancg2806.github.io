@@ -12,17 +12,19 @@ import LanguagesContactSheet from "../components/sheets/LanguagesContactSheet.as
 ---
 
 <Layout>
-  <main>
-    <PresentationCard />
-    <Navbar />
-    <div id="main-content" tabindex="-1">
-      <ProfileSheet />
-      <ExperienceSheet />
-      <ProjectsSheet />
-      <EducationAndCertsSheet />
-      <StackIndexSheet />
-      <LanguagesContactSheet />
-    </div>
-  </main>
-  <SiteFooter />
+  <Navbar />
+  <div class="page-shell mt-4 px-5 py-8 sm:mt-6 sm:px-8 sm:py-10 md:px-10 md:py-12">
+    <main>
+      <PresentationCard />
+      <div id="main-content" tabindex="-1" class="pt-[var(--spacing-section)]">
+        <ProfileSheet />
+        <ExperienceSheet />
+        <ProjectsSheet />
+        <EducationAndCertsSheet />
+        <StackIndexSheet />
+        <LanguagesContactSheet />
+      </div>
+    </main>
+    <SiteFooter />
+  </div>
 </Layout>

@@ -8,12 +8,8 @@ const sheet = sheets.contact;
 ---
 
 <section id={sheet.id} class="sheet">
-  <SheetCard
-    title={sheet.title}
-    sheetTitle={sheet.sheetTitle}
-    color={sheet.color}
-  >
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+  <SheetCard title={sheet.title}>
+    <div class="grid grid-cols-1 gap-[var(--spacing-stack)] md:grid-cols-2">
       <div>
         <SectionTitle title="Languages" />
         <dl class="max-w-56">
@@ -30,13 +26,13 @@ const sheet = sheets.contact;
         </dl>
       </div>
       <div>
-        <SectionTitle title="Reach out" />
+        <SectionTitle title="Reach out" color="var(--color-accent)" />
         <div class="flex flex-wrap gap-2.5">
           {
             reachOut.map((item) => (
               <a
                 href={item.href}
-                class="inline-flex items-center rounded-md border border-line-strong px-3.5 py-2 text-body-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                class="inline-flex items-center border border-line-strong px-3.5 py-2 text-body-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 rel={item.external ? "noopener noreferrer" : undefined}
                 target={item.external ? "_blank" : undefined}
               >

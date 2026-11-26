@@ -1,31 +1,21 @@
 ---
-import HorizontalSeparator from "./HorizontalSeparator.astro";
-
 interface Props {
   title: string;
-  sheetTitle: string;
-  color: string;
 }
 
-const { title, sheetTitle, color } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <div>
-  <HorizontalSeparator color={color} />
-  <div class="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-    <span
-      class="shrink-0 whitespace-nowrap font-mono text-caption uppercase tracking-widest"
-      style={`color: ${color}`}
-    >
-      {sheetTitle}
-    </span>
+  <div class="section-header">
     <h2
-      class="min-w-0 max-w-full font-display text-heading font-bold text-ink text-balance"
+      class="min-w-0 max-w-full font-display text-heading font-semibold tracking-tight text-ink text-balance"
     >
       {title}
     </h2>
+    <div class="section-header__rule" aria-hidden="true"></div>
   </div>
-  <div class="mt-4">
+  <div>
     <slot />
   </div>
 </div>

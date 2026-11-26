@@ -3,21 +3,33 @@ import { navItems } from "../../content/nav";
 ---
 
 <nav
-  aria-label="Sheet index"
-  class="mt-8 mb-2 border-y border-line py-3 font-mono text-meta tracking-wide"
+  data-section-nav
+  aria-label="On this page"
+  class="sticky top-0 z-40 border border-line bg-ground-raised/95 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-5"
 >
-  <ul class="flex flex-wrap gap-x-5 gap-y-2 items-center">
+  <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
     {
-      navItems.map((item, i) => (
+      navItems.map((item) => (
         <li>
           <a
             href={item.href}
-            class="underline underline-offset-4 text-ink-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+            aria-current="false"
+            class="inline-flex items-center py-1 text-body-sm text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {String(i + 1).padStart(2, "0")} {item.label}
+            {item.label}
           </a>
         </li>
       ))
     }
   </ul>
 </nav>
+
+<style>
+  nav a.is-active {
+    color: var(--color-accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.35rem;
+    text-decoration-thickness: 2px;
+  }
+</style>

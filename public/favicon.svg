@@ -1,13 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="JE">
-  <rect width="32" height="32" fill="#172230" />
-  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#D14A22" stroke-width="2" />
-  <!-- J -->
-  <rect x="10" y="7" width="4" height="14" fill="#FAFAF8" />
-  <rect x="6" y="14" width="4" height="7" fill="#FAFAF8" />
-  <rect x="6" y="17" width="8" height="4" fill="#FAFAF8" />
-  <!-- E -->
-  <rect x="16" y="7" width="4" height="14" fill="#FAFAF8" />
-  <rect x="16" y="7" width="10" height="4" fill="#FAFAF8" />
-  <rect x="16" y="12.25" width="8" height="3.5" fill="#FAFAF8" />
-  <rect x="16" y="17" width="10" height="4" fill="#FAFAF8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Juan Esteban Cardona">
+  <rect width="32" height="32" fill="#F7FAFC"/>
+  <!-- Serif J — drawn as letterforms, not a grid monogram -->
+  <path
+    fill="#152033"
+    d="M18.2 6.2h2.4v12.6c0 2.55-1.35 4.55-4.35 4.55-2.35 0-3.95-1.15-4.55-2.95l2.05-0.85c0.35 1.05 1.15 1.7 2.45 1.7 1.55 0 2-1.05 2-2.3V6.2z"
+  />
+  <rect x="9" y="25.2" width="14" height="1.6" fill="#0E6B66"/>
 </svg>

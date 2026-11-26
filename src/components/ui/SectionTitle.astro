@@ -7,12 +7,15 @@ interface Props {
 const { title, color = "var(--color-structural)" } = Astro.props;
 ---
 
-<div class="mb-3 w-full">
+<div class="mb-[var(--spacing-block)] w-full">
   <h3
-    class="font-mono text-caption uppercase tracking-widest"
+    class="font-mono text-caption uppercase tracking-[0.14em]"
     style={`color: ${color};`}
   >
     {title}
   </h3>
-  <div class="mt-1 h-px w-full bg-line" aria-hidden="true"></div>
+  <div
+    class="mt-[var(--spacing-tight)] h-px w-full bg-line"
+    aria-hidden="true"
+  ></div>
 </div>

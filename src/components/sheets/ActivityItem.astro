@@ -17,14 +17,14 @@ const mainInfo = [activity.description, activity.additionalInfo].filter(
 <article
   class:list={[
     "col-span-2 grid grid-cols-subgrid gap-x-3 gap-y-1",
-    isLast ? "mb-0" : "mb-5",
+    isLast ? "mb-0" : "mb-[var(--spacing-block)]",
   ]}
 >
   <h4 class="min-w-0 font-display text-body font-bold text-ink">
     {activity.title}
   </h4>
   <span
-    class="justify-self-end self-baseline font-mono text-meta tracking-wide text-ink-muted tabular-nums whitespace-nowrap"
+    class="justify-self-end self-baseline text-body-sm text-ink-muted whitespace-nowrap"
   >
     {activity.date}
   </span>

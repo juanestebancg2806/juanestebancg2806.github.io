@@ -9,24 +9,22 @@ const sheet = sheets.experience;
 ---
 
 <section id={sheet.id} class="sheet">
-  <SheetCard
-    title={sheet.title}
-    sheetTitle={sheet.sheetTitle}
-    color={sheet.color}
-  >
+  <SheetCard title={sheet.title}>
     <div class="relative flex gap-4">
-      <div class="w-px shrink-0 self-stretch bg-line" aria-hidden="true"></div>
-      <div class="flex min-w-0 flex-1 flex-col gap-8">
+      <div
+        class="w-px shrink-0 self-stretch bg-gradient-to-b from-accent via-line to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div class="flex min-w-0 flex-1 flex-col gap-[var(--spacing-stack)]">
         {
           experience.map((item, i) => (
             <article class="relative">
               <div
                 class={clsx(
-                  // Pull back by the row gap and center on the 1px line.
-                  "absolute -left-4 size-3 -translate-x-1/2 rounded-full border border-solid",
+                  "absolute -left-4 size-2.5 -translate-x-1/2 rounded-full border border-solid",
                   i === 0
                     ? "border-accent bg-accent"
-                    : "border-line-strong bg-ground",
+                    : "border-line-strong bg-ground-raised",
                 )}
                 aria-hidden="true"
               />

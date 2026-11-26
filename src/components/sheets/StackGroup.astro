@@ -1,38 +1,19 @@
 ---
-import { Chip } from "../ui/Chip";
+import { TagList } from "../ui/TagList";
 import type { StackCategory } from "../../types/cv";
-import { stackToneMeta } from "../../content/stack";
 
 interface Props {
   category: StackCategory;
 }
 
 const { category } = Astro.props;
-const tone = stackToneMeta[category.tone];
 ---
 
-<div class="min-w-0">
-  <h3
-    class="mb-2.5 flex items-center gap-2 font-mono text-caption font-medium uppercase tracking-widest text-ink-secondary"
-  >
-    <span
-      class:list={["size-2.5 shrink-0 rounded-full", tone.swatch]}
-      aria-hidden="true"
-    ></span>
+<div
+  class="grid min-w-0 grid-cols-1 gap-2 py-[var(--spacing-block)] sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6 sm:items-baseline"
+>
+  <h3 class="font-display text-body font-semibold text-ink">
     {category.title}
   </h3>
-  <ul class="flex flex-wrap gap-1.5" aria-label={`${category.title} skills`}>
-    {
-      category.items.map((item) => (
-        <li>
-          <Chip
-            label={item}
-            textColor={tone.textColor}
-            backgroundColor={tone.backgroundColor}
-            borderColor={tone.borderColor}
-          />
-        </li>
-      ))
-    }
-  </ul>
+  <TagList items={category.items} label={`${category.title} skills`} />
 </div>

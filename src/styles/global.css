@@ -1,57 +1,62 @@
+@import "./fonts.css";
 @import "tailwindcss";
 
 @theme {
-  /* Fonts */
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Newsreader Variable", "Newsreader", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale — use only these sizes site-wide */
-  --text-caption: 0.6875rem; /* 11px — labels, chips */
+  --text-caption: 0.6875rem;
   --text-caption--line-height: 1.4;
-  --text-meta: 0.75rem; /* 12px — nav, dates, rev */
+  --text-meta: 0.75rem;
   --text-meta--line-height: 1.45;
-  --text-body-sm: 0.875rem; /* 14px — bullets, contact links */
+  --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.6;
-  --text-body: 1rem; /* 16px — profile, job titles */
+  --text-body: 1.0625rem;
   --text-body--line-height: 1.7;
-  --text-heading: 1.125rem; /* 18px — sheet titles */
+  --text-heading: 1.375rem;
   --text-heading--line-height: 1.25;
-  --text-display: clamp(1.75rem, 4.5vw, 2.25rem); /* hero name */
-  --text-display--line-height: 1.1;
+  --text-display: clamp(2.5rem, 6.5vw, 3.75rem);
+  --text-display--line-height: 1.08;
 
-  /* Colors */
-  --color-ground: #F7F7F5;
-  --color-ground-raised: #FFFFFF;
-  --color-ink: #172230;
-  --color-ink-secondary: #3F4F5C;
-  --color-ink-muted: #5C6B78;
-  --color-line: #D0D5D2;
-  --color-line-strong: #8F9B96;
-  --color-accent: #C9431F;
-  --color-accent-ink: #8A2E10;
-  --color-accent-soft: #FBE3D8;
-  --color-structural: #3A6674;
+  /* Cool light studio — not cream, not black */
+  --color-ground: #e7edf3;
+  --color-ground-raised: #ffffff;
+  --color-ink: #152033;
+  --color-ink-secondary: #3d4b5f;
+  --color-ink-muted: #667588;
+  --color-line: #d3dbe5;
+  --color-line-strong: #9aa8b8;
+  --color-accent: #0e6b66;
+  --color-accent-ink: #0a4f4b;
+  --color-accent-soft: #d8efed;
+  --color-structural: #4a667a;
 
-  --color-violet-fill: #EDE9FB;
-  --color-violet-text: #4B3593;
-  --color-violet-border: #C6B8F2;
+  --color-violet-fill: #eee8fb;
+  --color-violet-text: #4b3593;
+  --color-violet-border: #c8b8ef;
 
-  --color-blue-fill: #E3EFFC;
-  --color-blue-text: #14539C;
-  --color-blue-border: #A9CBF0;
+  --color-blue-fill: #e4eefc;
+  --color-blue-text: #184f8f;
+  --color-blue-border: #a9c8ec;
 
-  --color-teal-fill: #E1F5EC;
-  --color-teal-text: #0F7A52;
-  --color-teal-border: #9AE0C0;
+  --color-teal-fill: #dff5ef;
+  --color-teal-text: #0f6b55;
+  --color-teal-border: #9ad9c4;
 
-  --color-amber-fill: #FCEEDA;
-  --color-amber-text: #92590C;
-  --color-amber-border: #F2C888;
+  --color-amber-fill: #f8edd9;
+  --color-amber-text: #8a560c;
+  --color-amber-border: #e5c48a;
 
-  --color-rose-fill: #FBE7EE;
-  --color-rose-text: #A22359;
-  --color-rose-border: #F0AFC7;
+  --color-rose-fill: #f9e7ee;
+  --color-rose-text: #9b2c5a;
+  --color-rose-border: #ecc0d1;
+
+  /* Vertical rhythm */
+  --spacing-section: 3rem;
+  --spacing-block: 1.5rem;
+  --spacing-stack: 2rem;
+  --spacing-tight: 0.75rem;
 }
 
 @layer base {
@@ -70,31 +75,31 @@
 }
 
 @layer components {
+  .page-shell {
+    border: 1px solid var(--color-line);
+    background: var(--color-ground-raised);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent),
+      0 18px 40px color-mix(in srgb, var(--color-structural) 8%, transparent);
+  }
+
   .sheet {
-    scroll-margin-top: 1.5rem;
-    margin-bottom: 2.75rem;
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 0.5s ease,
-      transform 0.5s ease;
+    scroll-margin-top: 4.5rem;
+    margin-bottom: var(--spacing-section);
   }
 
   .sheet:last-child {
     margin-bottom: 0;
   }
 
-  .sheet.is-visible {
-    opacity: 1;
-    transform: none;
+  .section-header {
+    margin-bottom: var(--spacing-block);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .sheet {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
+  .section-header__rule {
+    margin-top: var(--spacing-tight);
+    height: 1px;
+    width: 3rem;
+    background: var(--color-accent);
   }
 }
-

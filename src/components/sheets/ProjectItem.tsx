@@ -2,11 +2,8 @@ import { useId, useRef, useState } from "react";
 import type { Project } from "../../types/cv";
 import type React from "react";
 import clsx from "clsx";
-import { Chip } from "../ui/Chip";
-import {
-  formatProjectKindLabel,
-  projectKindMeta,
-} from "../../content/projectKind";
+import { TagList } from "../ui/TagList";
+import { formatProjectKindLabel } from "../../content/projectKind";
 
 type Tab = "overview" | "stack";
 
@@ -20,7 +17,6 @@ export const ProjectItem: React.FC<Project> = ({
   stack,
 }) => {
   const [currentTab, setCurrentTab] = useState<Tab>("overview");
-  const kindMeta = projectKindMeta[kind];
   const baseId = useId();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -60,19 +56,14 @@ export const ProjectItem: React.FC<Project> = ({
   };
 
   return (
-    <article className="flex h-full w-full flex-col gap-3 rounded-md border border-line border-l-4 border-l-rose-text bg-ground-raised px-4 py-4">
+    <article className="flex h-full w-full flex-col gap-3 border border-line bg-ground px-4 py-4">
       <header className="flex items-start justify-between gap-3">
-        <h3 className="min-w-0 font-display text-body font-bold text-ink">
+        <h3 className="min-w-0 font-display text-body font-semibold tracking-tight text-ink">
           {name}
         </h3>
-        <div className="shrink-0">
-          <Chip
-            label={formatProjectKindLabel(kind, year)}
-            textColor={kindMeta.textColor}
-            backgroundColor={kindMeta.backgroundColor}
-            borderColor={kindMeta.borderColor}
-          />
-        </div>
+        <p className="shrink-0 pt-1 font-mono text-meta font-semibold uppercase tracking-[0.08em] text-accent">
+          {formatProjectKindLabel(kind, year)}
+        </p>
       </header>
 
       <div
@@ -100,10 +91,10 @@ export const ProjectItem: React.FC<Project> = ({
               onClick={() => setCurrentTab(tab)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
               className={clsx(
-                "cursor-pointer pb-1 font-mono text-meta tracking-wide capitalize transition-colors",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-text",
+                "cursor-pointer pb-1 text-body-sm capitalize transition-colors",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 isActive
-                  ? "text-ink underline decoration-rose-text decoration-2 underline-offset-8"
+                  ? "font-semibold text-accent underline decoration-accent decoration-2 underline-offset-8"
                   : "text-ink-muted hover:text-ink",
               )}
             >
@@ -121,7 +112,7 @@ export const ProjectItem: React.FC<Project> = ({
           currentTab === "overview" ? "flex flex-1 flex-col" : "hidden",
         )}
       >
-        <p className="flex-1 text-body text-ink-secondary">
+        <p className="flex-1 text-body-sm text-ink-secondary">
           {overview.description}
         </p>
         {overview.liveUrl || overview.repositoryUrl ? (
@@ -131,9 +122,9 @@ export const ProjectItem: React.FC<Project> = ({
                 href={overview.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="w-fit text-body-sm font-semibold text-accent underline underline-offset-4 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                Live site
+                Live
                 <span className="sr-only"> for {name} (opens in a new tab)</span>
               </a>
             ) : null}
@@ -156,24 +147,9 @@ export const ProjectItem: React.FC<Project> = ({
         id={`${baseId}-stack-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-stack-tab`}
-        className={clsx(
-          currentTab === "stack"
-            ? "flex flex-1 flex-wrap content-start gap-1.5"
-            : "hidden",
-        )}
+        className={clsx(currentTab === "stack" ? "flex flex-1" : "hidden")}
       >
-        <ul className="flex flex-wrap content-start gap-1.5">
-          {stack.map((item) => (
-            <li key={item}>
-              <Chip
-                label={item}
-                textColor="text-rose-text"
-                backgroundColor="bg-rose-fill"
-                borderColor="border-rose-border"
-              />
-            </li>
-          ))}
-        </ul>
+        <TagList items={stack} label={`${name} stack`} />
       </div>
     </article>
   );
