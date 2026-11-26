@@ -8,10 +8,7 @@ const { title, color = "var(--color-structural)" } = Astro.props;
 ---
 
 <div class="mb-[var(--spacing-block)] w-full">
-  <h3
-    class="font-mono text-caption uppercase tracking-[0.14em]"
-    style={`color: ${color};`}
-  >
+  <h3 class="type-label" style={`color: ${color};`}>
     {title}
   </h3>
   <div

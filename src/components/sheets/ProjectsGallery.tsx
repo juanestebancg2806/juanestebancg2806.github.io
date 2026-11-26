@@ -82,7 +82,7 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
       <div className="flex items-center justify-between gap-3">
         <p
           id={labelId}
-          className="text-body-sm text-ink-muted"
+          className="type-meta text-ink-muted"
         >
           {index + 1} / {total}
         </p>

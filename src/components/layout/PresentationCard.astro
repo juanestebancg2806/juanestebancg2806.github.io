@@ -11,17 +11,13 @@ const github = contacts.find((c) => c.href.includes("github"));
   class="relative grid min-w-0 gap-8 border-b border-line pb-[var(--spacing-section)] pt-1 md:grid-cols-[minmax(0,1.6fr)_minmax(14rem,0.9fr)] md:gap-10"
 >
   <div class="min-w-0">
-    <p
-      class="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-muted"
-    >
+    <p class="type-meta mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-muted">
       <span>{site.rev}</span>
       <span aria-hidden="true">·</span>
       <span>{site.badge}</span>
     </p>
 
-    <h1
-      class="max-w-xl font-display text-display font-semibold tracking-tight text-ink wrap-anywhere"
-    >
+    <h1 class="type-display max-w-xl text-ink wrap-anywhere">
       <a
         href="/"
         class="text-inherit no-underline transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -31,30 +27,30 @@ const github = contacts.find((c) => c.href.includes("github"));
       </a>
     </h1>
 
-    <p class="mt-4 text-heading font-semibold text-accent">
+    <p class="type-subtitle mt-4 text-accent">
       {site.role}
     </p>
 
-    <p class="mt-3 max-w-xl text-body text-ink-secondary">
+    <p class="type-body mt-3 max-w-xl text-ink-secondary">
       {site.tagline}
     </p>
 
     <div class="mt-7 flex flex-wrap items-center gap-3">
       <a
         href="#projects"
-        class="inline-flex items-center bg-accent px-4 py-2.5 text-body-sm font-semibold text-ground-raised transition-colors hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="type-ui inline-flex items-center bg-accent px-4 py-2.5 font-semibold text-ground-raised transition-colors hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         View projects
       </a>
       <a
         href="#experience"
-        class="inline-flex items-center border border-line-strong px-4 py-2.5 text-body-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="type-ui inline-flex items-center border border-line-strong px-4 py-2.5 font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Experience
       </a>
       <a
         href="#contact"
-        class="inline-flex items-center px-1 py-2.5 text-body-sm text-ink-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="type-ui inline-flex items-center px-1 py-2.5 text-ink-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Contact
       </a>
@@ -65,9 +61,7 @@ const github = contacts.find((c) => c.href.includes("github"));
     class="min-w-0 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-1"
     aria-label="Quick contact"
   >
-    <p
-      class="mb-3 font-mono text-caption uppercase tracking-[0.14em] text-structural"
-    >
+    <p class="type-label mb-3 text-structural">
       Direct
     </p>
     <ul class="flex flex-col gap-2">
@@ -76,7 +70,7 @@ const github = contacts.find((c) => c.href.includes("github"));
           <li class="min-w-0">
             <a
               href={item!.href}
-              class="block min-w-0 wrap-anywhere text-body-sm text-ink-secondary underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              class="type-ui block min-w-0 wrap-anywhere text-ink-secondary underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               rel={item!.external ? "noopener noreferrer" : undefined}
               target={item!.external ? "_blank" : undefined}
             >

@@ -58,10 +58,10 @@ export const ProjectItem: React.FC<Project> = ({
   return (
     <article className="flex h-full w-full flex-col gap-3 border border-line bg-ground px-4 py-4">
       <header className="flex items-start justify-between gap-3">
-        <h3 className="min-w-0 font-display text-body font-semibold tracking-tight text-ink">
+        <h3 className="type-subtitle min-w-0 text-ink">
           {name}
         </h3>
-        <p className="shrink-0 pt-1 font-mono text-meta font-semibold uppercase tracking-[0.08em] text-accent">
+        <p className="type-label shrink-0 pt-1 text-accent">
           {formatProjectKindLabel(kind, year)}
         </p>
       </header>
@@ -91,7 +91,7 @@ export const ProjectItem: React.FC<Project> = ({
               onClick={() => setCurrentTab(tab)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
               className={clsx(
-                "cursor-pointer pb-1 text-body-sm capitalize transition-colors",
+                "type-ui cursor-pointer pb-1 capitalize transition-colors",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 isActive
                   ? "font-semibold text-accent underline decoration-accent decoration-2 underline-offset-8"
@@ -112,7 +112,7 @@ export const ProjectItem: React.FC<Project> = ({
           currentTab === "overview" ? "flex flex-1 flex-col" : "hidden",
         )}
       >
-        <p className="flex-1 text-body-sm text-ink-secondary">
+        <p className="type-content flex-1 text-ink-secondary">
           {overview.description}
         </p>
         {overview.liveUrl || overview.repositoryUrl ? (
@@ -122,7 +122,7 @@ export const ProjectItem: React.FC<Project> = ({
                 href={overview.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit text-body-sm font-semibold text-accent underline underline-offset-4 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="type-ui w-fit font-semibold text-accent underline underline-offset-4 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Live
                 <span className="sr-only"> for {name} (opens in a new tab)</span>
@@ -133,7 +133,7 @@ export const ProjectItem: React.FC<Project> = ({
                 href={overview.repositoryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="type-ui w-fit font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Repository
                 <span className="sr-only"> for {name} (opens in a new tab)</span>

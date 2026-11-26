@@ -12,7 +12,7 @@ const { category } = Astro.props;
 <div
   class="grid min-w-0 grid-cols-1 gap-2 py-[var(--spacing-block)] sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-6 sm:items-baseline"
 >
-  <h3 class="font-display text-body font-semibold text-ink">
+  <h3 class="type-subtitle text-ink">
     {category.title}
   </h3>
   <TagList items={category.items} label={`${category.title} skills`} />

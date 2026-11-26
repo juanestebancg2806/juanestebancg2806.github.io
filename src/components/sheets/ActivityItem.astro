@@ -20,24 +20,22 @@ const mainInfo = [activity.description, activity.additionalInfo].filter(
     isLast ? "mb-0" : "mb-[var(--spacing-block)]",
   ]}
 >
-  <h4 class="min-w-0 font-display text-body font-bold text-ink">
+  <h4 class="type-subtitle min-w-0 text-ink">
     {activity.title}
   </h4>
-  <span
-    class="justify-self-end self-baseline text-body-sm text-ink-muted whitespace-nowrap"
-  >
+  <span class="type-meta justify-self-end self-baseline text-ink-muted whitespace-nowrap">
     {activity.date}
   </span>
   <div class="col-span-2 flex flex-col gap-1">
     {
       mainInfo.map((info) => (
-        <p class="text-body-sm text-ink-secondary">{info}</p>
+        <p class="type-content text-ink-secondary">{info}</p>
       ))
     }
     {
       activity.credentialLink && (
         <a
-          class="mt-0.5 w-fit text-body-sm font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          class="type-ui mt-0.5 w-fit font-semibold text-ink-secondary underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           href={activity.credentialLink}
           target="_blank"
           rel="noopener noreferrer"

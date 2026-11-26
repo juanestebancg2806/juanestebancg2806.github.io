@@ -6,13 +6,13 @@ interface TagListProps {
   className?: string;
 }
 
-/** Plain middot-separated tags — no pill chrome. */
+/** Plain middot-separated tags — content role by default. */
 export function TagList({ items, label, className }: TagListProps) {
   if (items.length === 0) return null;
 
   return (
     <p
-      className={clsx("text-body-sm leading-relaxed text-ink-muted", className)}
+      className={clsx("type-content text-ink-muted", className)}
       aria-label={label}
     >
       {items.map((item, index) => (
