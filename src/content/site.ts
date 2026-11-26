@@ -5,7 +5,7 @@ export const site = {
   role: "Senior Software Engineer",
   badge: "Nearly 5 yrs · full-stack & applied AI",
   tagline:
-    "Designing and shipping web, mobile, and cloud systems — from queue workers to React Native launches.",
+    "Designing and shipping web, mobile, and cloud systems",
   rev: "2026.11 — Cali, CO",
   url: "https://juanestebancg2806.github.io",
   title: "Juan Esteban Cardona - Senior Software Engineer",
